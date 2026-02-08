@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Score Surprise! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="20" r="8" fill="%23FFB6C1"/><circle cx="16" cy="20" r="6" fill="%23FFC0CB"/><rect x="13" y="8" width="6" height="12" fill="%23F4A460" rx="1"/><ellipse cx="16" cy="8" rx="4" ry="2" fill="%23FF69B4"/><circle cx="14" cy="18" r="1" fill="%23FF1493"/><circle cx="18" cy="18" r="1" fill="%23FF1493"/><circle cx="16" cy="22" r="0.5" fill="%23FF69B4"/></svg>'), auto;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .initial-message {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .initial-message h1 {
+            font-size: 48px;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .initial-message p {
+            font-size: 28px;
+            color: #764ba2;
+            margin-bottom: 30px;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .celebration-box {
+            background: white;
+            padding: 60px;
+            border-radius: 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .cake-container {
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .cake {
+            width: 300px;
+            height: 350px;
+            margin: 0 auto;
+            position: relative;
+            animation: cakeAppear 1s ease-out 0.5s both;
+        }
+
+        @keyframes cakeAppear {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .layer-1 {
+            height: 80px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            bottom: 0;
+            animation: layerPop 0.5s ease-out 0.8s both;
+        }
+
+        .layer-2 {
+            height: 80px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            bottom: 75px;
+            width: 90%;
+            left: 5%;
+            animation: layerPop 0.5s ease-out 1s both;
+        }
+
+        .layer-3 {
+            height: 80px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            bottom: 150px;
+            width: 80%;
+            left: 10%;
+            animation: layerPop 0.5s ease-out 1.2s both;
+        }
+
+        @keyframes layerPop {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .frosting {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            bottom: 75px;
+            animation: frostingDrip 0.8s ease-out 1.3s both;
+        }
+
+        @keyframes frostingDrip {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+
+        .candle-holder {
+            position: absolute;
+            top: 40px;
+            width: 80%;
+            left: 10%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 5;
+        }
+
+        .candle {
+            width: 15px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border-radius: 5px;
+            position: relative;
+            animation: candleGrow 0.5s ease-out both;
+        }
+
+        .candle:nth-child(1) { animation-delay: 1.5s; }
+        .candle:nth-child(2) { animation-delay: 1.6s; }
+        .candle:nth-child(3) { animation-delay: 1.7s; }
+        .candle:nth-child(4) { animation-delay: 1.8s; }
+        .candle:nth-child(5) { animation-delay: 1.9s; }
+
+        @keyframes candleGrow {
+            from {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(180deg, #ffeb3b 0%, #ff9800 50%, #ff5722 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s ease-in-out infinite alternate, flameAppear 0.3s ease-out both;
+        }
+
+        .candle:nth-child(1) .flame { animation-delay: 1.5s, 1.5s; }
+        .candle:nth-child(2) .flame { animation-delay: 1.6s, 1.6s; }
+        .candle:nth-child(3) .flame { animation-delay: 1.7s, 1.7s; }
+        .candle:nth-child(4) .flame { animation-delay: 1.8s, 1.8s; }
+        .candle:nth-child(5) .flame { animation-delay: 1.9s, 1.9s; }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1, 0.95); }
+        }
+
+        @keyframes flameAppear {
+            from { opacity: 0; transform: translateX(-50%) scale(0); }
+            to { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+
+        .decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: decorationPop 0.5s ease-out both;
+        }
+
+        @keyframes decorationPop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .star {
+            position: absolute;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.5; transform: scale(1.2) rotate(180deg); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .celebration-text {
+            font-size: 48px;
+            color: #ff6b9d;
+            margin-top: 40px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .cute-message {
+            font-size: 24px;
+            color: #764ba2;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial Message -->
+        <div id="initialMessage" class="initial-message">
+            <h1>🌟 PERFECT SCORE! 🌟</h1>
+            <p>I made you something special!</p>
+            <button class="surprise-btn" onclick="showSurprise()">I'm excited, show me! ✨</button>
+        </div>
+
+        <!-- Celebration Box (Hidden Initially) -->
+        <div id="celebrationBox" class="celebration-box hidden">
+            <h2 class="celebration-text">You're Amazing! 🎉</h2>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <!-- Candles -->
+                    <div class="candle-holder">
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cake Layers -->
+                    <div class="cake-layer layer-3"></div>
+                    <div class="cake-layer layer-2"></div>
+                    <div class="cake-layer layer-1"></div>
+                    <div class="frosting"></div>
+                </div>
+
+                <!-- Decorative Stars -->
+                <div class="star" style="top: 50px; left: 50px; font-size: 30px;">⭐</div>
+                <div class="star" style="top: 80px; right: 50px; font-size: 25px;">✨</div>
+                <div class="star" style="bottom: 100px; left: 80px; font-size: 35px;">🌟</div>
+                <div class="star" style="bottom: 120px; right: 60px; font-size: 28px;">💫</div>
+            </div>
+
+            <p class="cute-message">You deserve all the sweetness in the world! 🧁💕</p>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="celebrationMusic" loop>
+        <source src="data:audio/mpeg;base64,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" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function showSurprise() {
+            // Hide initial message
+            document.getElementById('initialMessage').classList.add('hidden');
+            
+            // Show celebration box
+            document.getElementById('celebrationBox').classList.remove('hidden');
+            
+            // Play music
+            document.getElementById('celebrationMusic').play();
+            
+            // Create confetti
+            createConfetti();
+            
+            // Create sparkles
+            createSparkles();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#f093fb', '#4facfe', '#43e97b', '#ffd700', '#ff69b4'];
+            const celebrationBox = document.getElementById('celebrationBox');
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        function createSparkles() {
+            const celebrationBox = document.getElementById('celebrationBox');
+            
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 1.5 + 's';
+                celebrationBox.appendChild(sparkle);
+            }
+        }
+
+        // Create decorative elements on cake
+        window.addEventListener('load', () => {
+            const cake = document.querySelector('.cake');
+            const decorColors = ['#ff69b4', '#ffd700', '#00ffff', '#ff1493', '#98fb98'];
+            
+            // Add decorative dots on each layer
+            for (let layer = 1; layer <= 3; layer++) {
+                const layerElement = document.querySelector(`.layer-${layer}`);
+                for (let i = 0; i < 8; i++) {
+                    const decoration = document.createElement('div');
+                    decoration.className = 'decoration';
+                    decoration.style.background = decorColors[Math.floor(Math.random() * decorColors.length)];
+                    decoration.style.left = (i * 12 + 5) + '%';
+                    decoration.style.top = '50%';
+                    decoration.style.transform = 'translateY(-50%)';
+                    decoration.style.animationDelay = (1.5 + i * 0.1) + 's';
+                    layerElement.appendChild(decoration);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
